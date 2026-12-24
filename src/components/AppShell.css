@@ -1,0 +1,208 @@
+.ow-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-surface-background);
+}
+.ow-shell__main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.ow-shell__content {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--spacing-1-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1-5);
+}
+
+/* Header */
+.ow-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--spacing-1-25) 0 var(--spacing-1-5);
+  background: var(--color-surface-transparent);
+  backdrop-filter: blur(50px);
+  box-shadow: 0 1px 12px var(--color-shadow-soft);
+}
+.ow-header__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  flex: 1;
+}
+.ow-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-0-5);
+  font: var(--font-title-l);
+  letter-spacing: var(--tracking-title-l);
+  color: var(--color-text-primary);
+}
+.ow-header__logo img {
+  display: block;
+}
+.ow-header__trail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ow-header__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.ow-header__btn:hover {
+  background: var(--color-link-standard-hover);
+}
+.ow-header__badge {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status-error-emphasis);
+}
+
+/* Account */
+.ow-account {
+  position: relative;
+  margin-left: var(--spacing-0-75);
+}
+.ow-account__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-0-5);
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+.ow-account__trigger:hover {
+  background: var(--color-link-standard-hover);
+}
+.ow-account__name {
+  font: var(--font-label-m);
+  color: var(--color-text-secondary);
+}
+.ow-account__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+}
+.ow-account__user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-0-75);
+  padding: var(--spacing-0-5) var(--spacing-1) var(--spacing-0-75);
+}
+.ow-account__uname {
+  font: var(--font-title-s);
+  letter-spacing: var(--tracking-title-s);
+}
+.ow-account__meta {
+  font: var(--font-body-s);
+  color: var(--color-text-secondary);
+}
+.ow-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* Navigation rail */
+.ow-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Figma Navigation-Rail：Alignment=Middle */
+  gap: var(--spacing-1);
+  width: 80px;
+  padding: var(--spacing-2-5) 0;
+  background: var(--color-surface-theme);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.ow-rail__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.ow-rail__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition: background-color 0.15s;
+}
+.ow-rail__item:hover .ow-rail__icon {
+  background: var(--color-link-tonal-hover);
+}
+.ow-rail__item.is-active .ow-rail__icon {
+  background: var(--color-link-tonal-pressed);
+  color: var(--color-text-primary);
+}
+.ow-rail__label {
+  font: var(--font-label-m);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+.ow-rail__item.is-active .ow-rail__label {
+  font: var(--font-title-m);
+  letter-spacing: var(--tracking-title-m);
+  color: var(--color-text-primary);
+}
+
+/* Page title */
+.ow-page-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-0-75);
+  min-height: 32px;
+}
+.ow-page-title h1 {
+  margin: 0;
+  font: var(--font-title-l);
+  letter-spacing: var(--tracking-title-l);
+}
+.ow-page-title__spacer {
+  flex: 1;
+}
+.ow-page-title__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--font-label-m);
+  color: var(--color-text-secondary);
+}

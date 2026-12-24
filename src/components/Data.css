@@ -1,0 +1,39 @@
+.ow-data {
+  display: flex;
+  gap: var(--spacing-0-5);
+  min-width: 0;
+}
+.ow-data--row {
+  align-items: center;
+  justify-content: space-between;
+}
+.ow-data--column {
+  flex-direction: column;
+  gap: var(--spacing-0-25);
+}
+.ow-data__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-0-5);
+  font: var(--font-label-m);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+.ow-data__deco {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-link-filled);
+}
+.ow-data__content {
+  font: var(--font-body-m);
+  color: var(--color-text-primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ow-data--row .ow-data__content {
+  text-align: right;
+}
+.ow-data__unit {
+  margin-left: 4px;
+}

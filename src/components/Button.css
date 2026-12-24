@@ -1,0 +1,133 @@
+.ow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-0-25);
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.ow-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* Size */
+.ow-btn--large {
+  height: 40px;
+  padding: 10px 16px;
+  border-radius: var(--radius-0-5);
+  font: var(--font-title-l);
+  letter-spacing: var(--tracking-title-l);
+}
+.ow-btn--medium {
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: var(--radius-0-5);
+  font: var(--font-title-m);
+  letter-spacing: var(--tracking-title-m);
+}
+.ow-btn--small {
+  height: 24px;
+  padding: 2px 6px;
+  border-radius: var(--radius-0-375);
+  font: var(--font-label-m);
+}
+.ow-btn--block {
+  width: 100%;
+}
+
+/* Variant */
+.ow-btn--filled {
+  background: var(--color-link-filled);
+  color: var(--color-link-filled-text);
+  box-shadow: var(--shadow-button);
+}
+.ow-btn--filled:hover:not(:disabled) {
+  background: var(--color-link-filled-hover);
+}
+.ow-btn--filled:active:not(:disabled) {
+  background: var(--color-link-filled-pressed);
+}
+
+.ow-btn--tonal {
+  background: var(--color-link-tonal);
+  color: var(--color-text-theme);
+}
+.ow-btn--tonal:hover:not(:disabled) {
+  background: var(--color-link-tonal-hover);
+}
+.ow-btn--tonal:active:not(:disabled) {
+  background: var(--color-link-tonal-pressed);
+}
+
+.ow-btn--outlined {
+  box-shadow: inset 0 0 0 0.5px var(--color-border-theme);
+  color: var(--color-text-theme);
+  background: var(--color-surface-primary);
+}
+.ow-btn--outlined:hover:not(:disabled) {
+  background: var(--color-link-tonal);
+}
+
+.ow-btn--text {
+  color: var(--color-link-filled);
+  padding-inline: 4px;
+  height: 20px;
+}
+.ow-btn--text:hover:not(:disabled) {
+  color: var(--color-link-filled-pressed);
+  background: var(--color-link-tonal);
+}
+
+.ow-btn--standard {
+  color: var(--color-text-secondary);
+}
+.ow-btn--standard:hover:not(:disabled) {
+  background: var(--color-link-standard-hover);
+}
+.ow-btn--standard:active:not(:disabled) {
+  background: var(--color-link-standard-pressed);
+}
+
+.ow-btn--danger {
+  background: var(--color-status-error);
+  color: var(--color-text-invert);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+.ow-btn--danger:hover:not(:disabled) {
+  background: var(--color-status-error-emphasis);
+}
+
+.ow-btn:disabled:not(.ow-btn--text):not(.ow-btn--standard) {
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+  box-shadow: none;
+}
+.ow-btn--text:disabled,
+.ow-btn--standard:disabled {
+  color: var(--color-text-disabled);
+}
+
+/* Icon button */
+.ow-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-0-5);
+  background: transparent;
+  color: var(--color-text-tertiary);
+}
+.ow-icon-btn:hover {
+  background: var(--color-link-standard-hover);
+}
+.ow-icon-btn--danger {
+  color: var(--color-status-error);
+}
+.ow-icon-btn--theme {
+  color: var(--color-text-theme);
+}

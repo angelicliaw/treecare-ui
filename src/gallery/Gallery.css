@@ -1,0 +1,128 @@
+.gl-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-0-5) var(--spacing-1);
+  font: var(--font-label-m);
+}
+.gl-toc a {
+  text-decoration: none;
+}
+.gl-block__title {
+  margin: 0;
+  font: var(--font-headline-xs);
+  scroll-margin-top: 16px;
+}
+.gl-row {
+  display: flex;
+  gap: var(--spacing-1);
+  align-items: flex-start;
+}
+.gl-row__label {
+  width: 120px;
+  flex-shrink: 0;
+  padding-top: 6px;
+  font: var(--font-label-s);
+  color: var(--color-text-tertiary);
+}
+.gl-row__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-0-75);
+  flex: 1;
+}
+.gl-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 150px;
+  font: var(--font-body-xs);
+}
+.gl-swatch__chip {
+  height: 40px;
+  border-radius: var(--radius-0-5);
+  box-shadow: inset 0 0 0 1px var(--color-border-tertiary);
+}
+.gl-swatch__name {
+  font: var(--font-label-s);
+}
+code {
+  font: 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--color-text-tertiary);
+}
+.gl-type {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-1-5);
+  padding: var(--spacing-0-5) 0;
+  border-bottom: 1px solid var(--color-border-quaternary);
+}
+.gl-type__meta {
+  display: flex;
+  flex-direction: column;
+  width: 140px;
+  flex-shrink: 0;
+  font: var(--font-label-s);
+}
+.gl-space {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-0-5);
+  width: 220px;
+}
+.gl-space__bar {
+  height: 12px;
+  background: var(--color-link-tonal-pressed);
+  border-radius: 2px;
+}
+.gl-radius {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.gl-radius span {
+  width: 56px;
+  height: 56px;
+  background: var(--color-surface-theme);
+  box-shadow: inset 0 0 0 1px var(--color-border-theme);
+}
+.gl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-1);
+}
+.gl-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--spacing-1-5);
+}
+.gl-w200 {
+  width: 200px;
+}
+.gl-w280 {
+  width: 280px;
+}
+.gl-filters {
+  display: flex;
+  gap: var(--spacing-0-75);
+}
+.gl-note {
+  margin: 0;
+  font: var(--font-body-s);
+  color: var(--color-text-tertiary);
+}
+
+.gl-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  color: var(--color-text-secondary);
+}
+.gl-icon code {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

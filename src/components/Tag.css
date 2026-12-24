@@ -1,0 +1,35 @@
+.ow-tag {
+  --tag-bg: var(--color-link-tonal-hover);
+  --tag-dot: var(--color-link-filled);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-0-375);
+  background: var(--tag-bg);
+  color: var(--color-text-primary);
+  font: var(--font-label-m);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ow-tag--small {
+  padding: 0 4px;
+  font: var(--font-label-s);
+}
+.ow-tag__dot {
+  width: 5px;
+  height: 5px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--tag-dot);
+}
+
+.ow-tag--success { --tag-bg: var(--color-status-success-light); --tag-dot: var(--color-status-success); }
+.ow-tag--warning { --tag-bg: var(--color-status-warning-light); --tag-dot: var(--color-status-warning-emphasis); }
+.ow-tag--error { --tag-bg: var(--color-status-error-light); --tag-dot: var(--color-status-error); }
+.ow-tag--inactive { --tag-bg: var(--color-status-inactive-light); --tag-dot: var(--color-status-inactive); }
+.ow-tag--info,
+.ow-tag--blue { --tag-bg: var(--color-status-info-light); --tag-dot: var(--color-status-info); }
+.ow-tag--green { --tag-bg: var(--color-tag-green-light); --tag-dot: var(--color-tag-green); }
+.ow-tag--cyan { --tag-bg: var(--color-tag-cyan-light); --tag-dot: var(--color-tag-cyan); }
+.ow-tag--purple { --tag-bg: var(--color-tag-purple-light); --tag-dot: var(--color-tag-purple); }

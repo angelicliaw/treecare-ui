@@ -1,0 +1,509 @@
+/* ======================================================================
+ * 出勤管理（at-*）
+ * ==================================================================== */
+.at-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.at-vendor-select {
+  width: 220px;
+}
+.at-worker-select {
+  width: 180px;
+}
+
+/* ---------- 共用標題列 ---------- */
+.at-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+.at-head h3 {
+  margin: 0;
+  font: var(--font-title-m);
+  letter-spacing: var(--tracking-title-m);
+}
+.at-head__extra {
+  font: var(--font-body-s);
+  color: var(--color-text-tertiary);
+}
+.at-sub {
+  font: var(--font-body-m);
+  color: var(--color-text-secondary);
+}
+.at-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--font-title-m);
+  color: var(--color-link-filled);
+  cursor: pointer;
+}
+.at-link:hover {
+  color: var(--color-link-filled-pressed);
+  text-decoration: underline;
+}
+.at-hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border-tertiary);
+}
+.at-hint {
+  margin: 0;
+  font: var(--font-body-s);
+  color: var(--color-text-tertiary);
+}
+.at-note {
+  margin: 0;
+  font: var(--font-body-m);
+  white-space: pre-wrap;
+}
+.at-dialog-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- 表單 ---------- */
+.at-form {
+  gap: var(--spacing-1-25) !important;
+}
+.at-info {
+  display: grid;
+  gap: var(--spacing-1);
+}
+.at-info .ow-data--column {
+  gap: 8px;
+}
+.at-land-select {
+  width: 440px;
+  max-width: 100%;
+}
+
+/* 列式輸入（人員、植栽、工項、機具…） */
+.at-people {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.at-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.at-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 12px;
+}
+.at-row--head {
+  font: var(--font-label-s);
+  color: var(--color-text-secondary);
+}
+.at-rows__empty {
+  padding: 8px 0;
+  font: var(--font-body-s);
+}
+/* 請假人員：人員／類別／時數 */
+.at-people:has(.at-row--head span:nth-child(4)) .at-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 32px;
+}
+.at-rows--plant .at-row {
+  grid-template-columns: 140px minmax(0, 1.2fr) minmax(0, 1.2fr) 140px minmax(0, 1.2fr) 32px;
+}
+.at-rows--plant.is-replant .at-row {
+  grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr) 128px 160px minmax(0, 1fr) 32px;
+}
+.at-rows--work .at-row {
+  grid-template-columns: minmax(0, 1.6fr) 120px 120px 140px minmax(0, 1.6fr) 32px;
+}
+.at-rows--machine .at-row {
+  grid-template-columns: minmax(0, 1.2fr) 112px 112px minmax(0, 1.4fr) 32px;
+}
+.at-rows--hc .at-row {
+  grid-template-columns: minmax(0, 1fr) 200px 32px;
+}
+.at-rows--trip .at-row {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 32px;
+}
+.at-rows--bind .at-row {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 32px;
+  align-items: start;
+}
+.at-rows--bind .at-row > .ow-icon-btn {
+  margin-top: 4px;
+}
+.at-trip-head {
+  align-items: start;
+}
+
+.at-cell-select {
+  cursor: pointer;
+  justify-content: space-between;
+}
+.at-cell-select .ow-control__input {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.at-num {
+  cursor: text;
+}
+.at-num input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.at-num input::-webkit-outer-spin-button,
+.at-num input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.at-num__unit {
+  flex: none;
+  padding-right: 4px;
+  font: var(--font-body-s);
+  color: var(--color-text-tertiary);
+}
+
+/* 標籤式多選 */
+.at-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-radius: var(--radius-0-375);
+  background: var(--color-surface-theme);
+  font: var(--font-body-m);
+  cursor: pointer;
+}
+.at-chips:hover {
+  background: var(--color-link-tonal-hover);
+}
+.at-chips.is-error {
+  box-shadow: inset 0 0 0 1px var(--color-status-error);
+}
+.at-chip {
+  padding: 4px 6px 4px 10px;
+  border: 1px solid var(--color-border-tertiary);
+  background: var(--color-surface-primary);
+  font: var(--font-body-m);
+}
+.at-work-items {
+  width: 232px !important;
+}
+.at-work-add {
+  gap: 8px !important;
+  padding: 0 8px 0 12px !important;
+  border-top: 1px solid var(--color-border-quaternary);
+  cursor: default !important;
+}
+.at-work-add:hover {
+  background: none !important;
+}
+.at-work-add input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-0-375);
+  background: var(--color-surface-secondary);
+  font: var(--font-body-m);
+  outline: none;
+}
+.at-work-add button {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: var(--font-title-m);
+  color: var(--color-link-filled);
+  cursor: pointer;
+}
+.at-work-add button:disabled {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+/* 出勤土地卡片 */
+.at-land-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-1);
+}
+.at-land-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--spacing-1) var(--spacing-1-25);
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--radius-0-75);
+}
+.at-land-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: var(--font-title-s);
+}
+.at-land-card__head span,
+.at-land-card__row span {
+  font: var(--font-body-s);
+  color: var(--color-text-tertiary);
+}
+.at-land-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.at-land-card__row b {
+  font: var(--font-title-m);
+}
+.at-land-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 24px;
+}
+.at-land-card__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 明日工項：左右兩框 */
+.at-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-1);
+}
+.at-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--spacing-1) var(--spacing-1-25);
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--radius-0-75);
+}
+
+/* 工作項目、機具 */
+.at-collapse {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.at-collapse__item {
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--radius-0-5);
+  overflow: hidden;
+}
+.at-collapse__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--spacing-1);
+  border: 0;
+  background: var(--color-surface-background);
+  font: var(--font-label-m);
+  text-align: left;
+  cursor: pointer;
+}
+.at-collapse__head[aria-expanded='true'] {
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+.at-collapse__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--spacing-1);
+}
+.at-machines {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  gap: var(--spacing-1-5);
+  align-items: start;
+}
+.at-machines > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- 快速檢視、檢視 ---------- */
+.at-summary {
+  flex-wrap: wrap;
+}
+.at-body {
+  gap: var(--spacing-1) !important;
+}
+.at-kv {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px var(--spacing-2);
+}
+.at-kv--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.at-kv .ow-data--row {
+  justify-content: space-between;
+}
+.at-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.at-group,
+.at-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-0-5);
+  background: var(--color-surface-background);
+  font: var(--font-body-s);
+}
+.at-group > b,
+.at-card > b {
+  margin-bottom: 2px;
+  font: var(--font-label-m);
+}
+.at-group__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.at-group__val {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+.at-card__note {
+  color: var(--color-text-secondary);
+}
+.at-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.at-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.at-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-0-75) var(--spacing-2-5, 40px);
+}
+.at-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.at-stat > span {
+  font: var(--font-body-s);
+  color: var(--color-text-secondary);
+}
+.at-stat > b {
+  font: var(--font-title-m);
+}
+.at-stat small {
+  font: var(--font-body-xs);
+  color: var(--color-text-tertiary);
+}
+.at-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-0-75);
+}
+
+/* 退回修正：標紅的項目 */
+.at-fix {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px -4px;
+  padding: 10px;
+  border-radius: var(--radius-0-5);
+  background: var(--color-status-error-light);
+  box-shadow: inset 0 0 0 1px #ffc9c9;
+}
+.at-fix__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.at-fix__row .ow-control {
+  background: var(--color-surface-primary);
+}
+.at-fix__row--plant {
+  grid-template-columns: minmax(0, 1fr) 140px;
+  align-items: center;
+}
+.at-fix__msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--font-body-s);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 車輛檢視表 ---------- */
+.at-mini {
+  width: 100%;
+}
+.at-mini .r {
+  text-align: right;
+}
+.at-mini__total td {
+  font: var(--font-title-m);
+}
+
+/* ---------- 個人出勤 ---------- */
+.at-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.at-person__name {
+  font: var(--font-title-l);
+}
+.at-person__stats {
+  display: flex;
+  gap: var(--spacing-2-5, 40px);
+  margin-left: var(--spacing-2);
+}
+
+/* ---------- 報表 ---------- */
+.at-filter {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-1);
+}
+.at-stage {
+  max-height: 60vh;
+}
+.at-report table + table {
+  margin-top: -1px;
+}
+.at-report .b {
+  font-weight: 600;
+  font-size: 13px;
+}
+.at-report td {
+  vertical-align: middle;
+}
+.at-report__empty {
+  height: 80px !important;
+  text-align: center !important;
+  color: var(--color-text-tertiary);
+}
+.at-report__data th,
+.at-report__data td {
+  padding: 4px 10px;
+}

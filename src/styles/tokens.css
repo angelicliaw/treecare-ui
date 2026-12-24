@@ -1,0 +1,183 @@
+/* 自動產生自 Figma：Onework Icon&Color System（Tokens / Spacing）與 Onework UI Kit（TextSize）。*/
+/* 主題：Light／Theme 綠色。若 Figma 數值更新，重新匯出後覆蓋本檔即可。 */
+:root {
+  /* ---------- Color ---------- */
+  --color-border-disabled: #e5e7eb;
+  --color-border-invert: #f9fafb;
+  --color-border-primary: #d1d5dc;
+  --color-border-quaternary: #f3f4f6;
+  --color-border-secondary: #99a1af;
+  --color-border-tertiary: #e5e7eb;
+  --color-border-theme: #497d00;
+  --color-link-accent: #2b7fff;
+  --color-link-accent-hover: #51a2ff;
+  --color-link-accent-pressed: #155dfc;
+  --color-link-accent-text: #ffffff;
+  --color-link-filled: #5ea500;
+  --color-link-filled-hover: #7ccf00;
+  --color-link-filled-pressed: #497d00;
+  --color-link-filled-text: #ffffff;
+  --color-link-standard: #f9fafb;
+  --color-link-standard-foucs: #ffffff;
+  --color-link-standard-hover: #f3f4f6;
+  --color-link-standard-pressed: #e5e7eb;
+  --color-link-tonal: #f7fee7;
+  --color-link-tonal-focus: #d8f999;
+  --color-link-tonal-hover: #ecfcca;
+  --color-link-tonal-pressed: #d8f999;
+  --color-shadow-airly: #00000005;
+  --color-shadow-casted: #00000014;
+  --color-shadow-deep: #00000029;
+  --color-shadow-elevated: #4a55651f;
+  --color-shadow-ethereal: #00000003;
+  --color-shadow-outlined: #4a55650f;
+  --color-shadow-soft: #0000000a;
+  --color-shadow-theme: #5ea50033;
+  --color-status-error: #fb2c36;
+  --color-status-error-emphasis: #e7000b;
+  --color-status-error-light: #ff64671a;
+  --color-status-inactive: #a1a1a1;
+  --color-status-inactive-emphasis: #737373;
+  --color-status-inactive-light: #a1a1a11a;
+  --color-status-info: #2b7fff;
+  --color-status-info-emphasis: #155dfc;
+  --color-status-info-light: #2b7fff1a;
+  --color-status-success: #00d492;
+  --color-status-success-emphasis: #00bc7d;
+  --color-status-success-light: #00d4921a;
+  --color-status-warning: #ffd230;
+  --color-status-warning-emphasis: #ffb900;
+  --color-status-warning-light: #ffb9001a;
+  --color-surface-background: #f9fafb;
+  --color-surface-disabled: #e5e7eb;
+  --color-surface-invert: #1e2939;
+  --color-surface-popup: #ffffff;
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f3f4f6;
+  --color-surface-tableheader: #e5e7eb80;
+  --color-surface-theme: #f7fee7;
+  --color-surface-transparent: #ffffff80;
+  --color-text-disabled: #d1d5dc;
+  --color-text-invert: #ffffff;
+  --color-text-primary: #1e2939;
+  --color-text-quaternary: #99a1af;
+  --color-text-secondary: #4a5565;
+  --color-text-tertiary: #6a7282;
+  --color-text-theme: #497d00;
+
+  /* Tag 延伸色（Primitive）*/
+  --color-tag-green: #00c950;
+  --color-tag-green-light: #00c9501a;
+  --color-tag-cyan: #00b8db;
+  --color-tag-cyan-light: #00b8db1a;
+  --color-tag-purple: #ad46ff;
+  --color-tag-purple-light: #ad46ff1a;
+
+  /* ---------- Spacing ---------- */
+  --spacing-none: 0px;
+  --spacing-px: 1px;
+  --spacing-0-125: 2px;
+  --spacing-0-25: 4px;
+  --spacing-0-375: 6px;
+  --spacing-0-5: 8px;
+  --spacing-0-625: 10px;
+  --spacing-0-75: 12px;
+  --spacing-0-875: 14px;
+  --spacing-1: 16px;
+  --spacing-1-125: 18px;
+  --spacing-1-25: 20px;
+  --spacing-1-5: 24px;
+  --spacing-1-75: 28px;
+  --spacing-2: 32px;
+  --spacing-2-25: 36px;
+  --spacing-2-5: 40px;
+  --spacing-2-75: 44px;
+  --spacing-3: 48px;
+  --spacing-3-5: 56px;
+  --spacing-4: 64px;
+  --spacing-4-5: 72px;
+  --spacing-5: 80px;
+  --spacing-6: 96px;
+  --spacing-7: 112px;
+  --spacing-8: 128px;
+  --spacing-9: 144px;
+  --spacing-10: 160px;
+  --spacing-11: 176px;
+  --spacing-12: 192px;
+  --spacing-13: 208px;
+  --spacing-14: 224px;
+  --spacing-15: 240px;
+  --spacing-16: 256px;
+  --spacing-17: 272px;
+  --spacing-18: 288px;
+  --spacing-19: 304px;
+  --spacing-20: 320px;
+
+  /* ---------- Radius ---------- */
+  --radius-none: 0px;
+  --radius-0-125: 2px;
+  --radius-0-25: 4px;
+  --radius-0-375: 6px;
+  --radius-0-5: 8px;
+  --radius-0-625: 10px;
+  --radius-0-75: 12px;
+  --radius-1: 16px;
+  --radius-1-25: 20px;
+  --radius-1-5: 24px;
+  --radius-2: 32px;
+  --radius-2-5: 40px;
+  --radius-full: 1000px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-card-l: -8px 20px 24px -2px var(--color-shadow-elevated), 0 4px 8px -1px var(--color-shadow-soft), 0 0 0 1px var(--color-shadow-outlined);
+  --shadow-card-m: 0 8px 16px -2px var(--color-shadow-elevated), 0 2px 4px -1px var(--color-shadow-soft), 0 0 0 1px var(--color-shadow-outlined);
+  --shadow-card-s: 0 1px 3px var(--color-shadow-soft), 0 0 0 1px var(--color-shadow-outlined);
+  --shadow-button: inset 0 -2px 0 rgba(0, 0, 0, 0.08), 0 1px 2px var(--color-shadow-theme);
+
+  /* ---------- Typography ---------- */
+  --font-family: 'Rubik', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-display-l: 700 56px/64px var(--font-family);
+  --tracking-display-l: 0.5px;
+  --font-display-m: 700 44px/52px var(--font-family);
+  --tracking-display-m: 0.5px;
+  --font-display-s: 700 36px/44px var(--font-family);
+  --tracking-display-s: 0.5px;
+  --font-headline-l: 600 32px/40px var(--font-family);
+  --font-headline-m: 600 28px/36px var(--font-family);
+  --font-headline-s: 600 24px/32px var(--font-family);
+  --font-headline-xs: 600 20px/28px var(--font-family);
+  --font-title-l: 600 16px/24px var(--font-family);
+  --tracking-title-l: 0.2px;
+  --font-title-m: 600 14px/20px var(--font-family);
+  --tracking-title-m: 0.2px;
+  --font-title-s: 600 12px/16px var(--font-family);
+  --tracking-title-s: 0.2px;
+  --font-label-l: 500 16px/24px var(--font-family);
+  --font-label-m: 500 14px/20px var(--font-family);
+  --font-label-s: 500 12px/16px var(--font-family);
+  --font-label-xs: 500 11px/16px var(--font-family);
+  --font-body-l: 400 16px/24px var(--font-family);
+  --font-body-m: 400 14px/20px var(--font-family);
+  --font-body-s: 400 12px/16px var(--font-family);
+  --font-body-xs: 400 11px/16px var(--font-family);
+}
+
+/* 文字樣式 class（對應 Figma Text Style 名稱）*/
+.text-display-l { font: var(--font-display-l); letter-spacing: 0.5px; }
+.text-display-m { font: var(--font-display-m); letter-spacing: 0.5px; }
+.text-display-s { font: var(--font-display-s); letter-spacing: 0.5px; }
+.text-headline-l { font: var(--font-headline-l); letter-spacing: 0px; }
+.text-headline-m { font: var(--font-headline-m); letter-spacing: 0px; }
+.text-headline-s { font: var(--font-headline-s); letter-spacing: 0px; }
+.text-headline-xs { font: var(--font-headline-xs); letter-spacing: 0px; }
+.text-title-l { font: var(--font-title-l); letter-spacing: 0.2px; }
+.text-title-m { font: var(--font-title-m); letter-spacing: 0.2px; }
+.text-title-s { font: var(--font-title-s); letter-spacing: 0.2px; }
+.text-label-l { font: var(--font-label-l); letter-spacing: 0px; }
+.text-label-m { font: var(--font-label-m); letter-spacing: 0px; }
+.text-label-s { font: var(--font-label-s); letter-spacing: 0px; }
+.text-label-xs { font: var(--font-label-xs); letter-spacing: 0px; }
+.text-body-l { font: var(--font-body-l); letter-spacing: 0px; }
+.text-body-m { font: var(--font-body-m); letter-spacing: 0px; }
+.text-body-s { font: var(--font-body-s); letter-spacing: 0px; }
+.text-body-xs { font: var(--font-body-xs); letter-spacing: 0px; }

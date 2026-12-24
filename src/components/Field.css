@@ -1,0 +1,111 @@
+.ow-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-0-25);
+  min-width: 0;
+}
+.ow-field__label {
+  padding: 0 var(--spacing-0-5);
+  font: var(--font-label-m);
+  color: var(--color-text-tertiary);
+}
+.ow-field__required {
+  color: var(--color-status-error-emphasis);
+  margin-right: 1px;
+}
+.ow-field__help {
+  padding: 0 var(--spacing-0-5);
+  font: var(--font-body-s);
+  color: var(--color-text-tertiary);
+}
+.ow-field__help.is-error {
+  color: var(--color-status-error-emphasis);
+}
+
+/* 共用輸入框外觀（Figma Panel：Style=Tonal） */
+.ow-control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-0-25);
+  min-width: 0;
+  height: 40px;
+  padding: 10px 8px 10px 12px;
+  border-radius: var(--radius-0-375);
+  background: var(--color-surface-theme);
+  box-shadow: inset 0 0 0 1px transparent;
+  color: var(--color-text-primary);
+  transition: box-shadow 0.15s, background-color 0.15s;
+}
+.ow-control--small {
+  height: 32px;
+  padding: 6px 8px 6px 12px;
+}
+.ow-control:hover {
+  background: var(--color-link-tonal-hover);
+}
+.ow-control:focus-within,
+.ow-control.is-open {
+  box-shadow: inset 0 0 0 1px var(--color-border-theme);
+  background: var(--color-surface-primary);
+}
+.ow-control.is-error {
+  box-shadow: inset 0 0 0 1px var(--color-status-error);
+}
+.ow-control.is-disabled {
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.ow-control__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font: var(--font-body-m);
+}
+.ow-control__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+.ow-control__placeholder {
+  color: var(--color-text-tertiary);
+}
+.ow-control__unit {
+  color: var(--color-text-tertiary);
+  padding-right: 4px;
+}
+.ow-control__icon {
+  color: var(--color-text-tertiary);
+}
+.ow-control__btn {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-tertiary);
+}
+.ow-control--textarea {
+  height: auto;
+  min-height: 112px;
+  align-items: stretch;
+}
+.ow-control--textarea textarea {
+  resize: vertical;
+}
+
+/* Style=Outlined（登入頁輸入框） */
+.ow-control--outlined {
+  background: var(--color-surface-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-primary);
+}
+.ow-control--outlined:hover {
+  background: var(--color-surface-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-secondary);
+}
+.ow-control--outlined:focus-within {
+  box-shadow: inset 0 0 0 1px var(--color-border-theme);
+}
+.ow-control--outlined.is-error {
+  box-shadow: inset 0 0 0 1px var(--color-status-error);
+}

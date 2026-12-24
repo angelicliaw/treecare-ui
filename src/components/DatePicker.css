@@ -1,0 +1,260 @@
+/* ---------- 欄位 ---------- */
+.ow-date {
+  gap: var(--spacing-0-5);
+  cursor: pointer;
+  user-select: none;
+}
+.ow-date.is-disabled {
+  cursor: not-allowed;
+}
+.ow-date:focus-visible {
+  outline: none;
+}
+.ow-date__slot {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--font-body-m);
+  text-align: left;
+}
+.ow-date__slot.is-editing {
+  color: var(--color-text-theme);
+}
+.ow-date__arrow {
+  flex-shrink: 0;
+  color: var(--color-text-quaternary);
+}
+/* 有值時：滑過或展開顯示清除鈕，取代日曆圖示（Figma State=Focus） */
+.ow-date__clear {
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ow-date__clear:hover {
+  color: var(--color-text-primary);
+}
+.ow-date:hover .ow-date__clear,
+.ow-date.is-focus .ow-date__clear {
+  display: grid;
+}
+.ow-date:hover .ow-date__clear ~ .ow-date__icon,
+.ow-date.is-focus .ow-date__clear ~ .ow-date__icon {
+  display: none;
+}
+.ow-date.is-focus {
+  box-shadow: inset 0 0 0 1px var(--color-link-filled);
+}
+
+/* ---------- 日曆浮層（Calendar/Single-Date、Calendar/Range-Date） ---------- */
+.ow-cal {
+  position: fixed;
+  z-index: 600;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 10px 12px rgba(74, 85, 101, 0.12),
+    0 4px 6px rgba(0, 0, 0, 0.02),
+    0 0 0 1px rgba(74, 85, 101, 0.06);
+  font-family: var(--font-family);
+}
+/* 指向欄位的小三角 */
+.ow-cal::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 24px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: -1px -1px 0 rgba(74, 85, 101, 0.06);
+}
+.ow-cal.is-up::before {
+  top: auto;
+  bottom: -5px;
+  box-shadow: 1px 1px 0 rgba(74, 85, 101, 0.06);
+}
+.ow-cal--single {
+  width: 304px;
+}
+.ow-cal__panels {
+  display: flex;
+  gap: 40px;
+  padding: 0 8px;
+}
+.ow-cal--single .ow-cal__month {
+  padding: 0 8px;
+}
+.ow-cal__month {
+  width: 288px;
+}
+.ow-cal__switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+}
+.ow-cal__nav {
+  display: flex;
+  align-items: center;
+  width: 48px;
+}
+.ow-cal__nav.is-right {
+  justify-content: flex-end;
+}
+.ow-cal__navbtn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+.ow-cal__navbtn:hover {
+  background: var(--color-surface-background);
+  color: var(--color-text-primary);
+}
+.ow-cal__title {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.ow-cal__titlebtn {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: var(--font-label-m);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.ow-cal__titlebtn:hover:not(.is-static) {
+  color: var(--color-text-theme);
+}
+.ow-cal__titlebtn.is-static {
+  cursor: default;
+}
+
+/* 日期格：40×40，圓形 32（Calendar/component/Date-Button） */
+.ow-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 40px);
+  padding: 12px 4px;
+}
+.ow-cal__week {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  font: var(--font-body-m);
+  color: var(--color-text-secondary);
+}
+.ow-cal__day {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ow-cal__day span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font: var(--font-body-m);
+  color: var(--color-text-secondary);
+}
+.ow-cal__day:hover span {
+  background: #ebf0f3;
+}
+.ow-cal__day.is-other span {
+  color: var(--color-text-disabled);
+}
+.ow-cal__day.is-today span {
+  box-shadow: none;
+  outline: 1px dashed var(--color-text-tertiary);
+  outline-offset: -1px;
+  color: var(--color-text-tertiary);
+}
+.ow-cal__day.is-range span {
+  background: var(--color-link-tonal-hover);
+  font-weight: 500;
+  color: var(--color-text-theme);
+}
+.ow-cal__day.is-active span {
+  outline: 0;
+  background: var(--color-link-filled);
+  font-weight: 500;
+  color: var(--color-link-filled-text);
+}
+.ow-cal__day:focus-visible {
+  outline: none;
+}
+.ow-cal__day:focus-visible span {
+  box-shadow: 0 0 0 2px var(--color-link-tonal-focus);
+}
+
+/* 月份、年份選擇 */
+.ow-cal__cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 16px 4px 20px;
+}
+.ow-cal__cell {
+  height: 52px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: var(--font-body-m);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.ow-cal__cell:hover {
+  background: #ebf0f3;
+}
+.ow-cal__cell.is-other {
+  color: var(--color-text-disabled);
+}
+.ow-cal__cell.is-active {
+  background: var(--color-link-filled);
+  font-weight: 500;
+  color: var(--color-link-filled-text);
+}
+
+/* 單日：底部「今天」 */
+.ow-cal__action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  border-top: 1px solid var(--color-border-quaternary);
+}
+.ow-cal__today {
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font: var(--font-label-m);
+  color: var(--color-link-filled);
+  cursor: pointer;
+}
+.ow-cal__today:hover {
+  color: var(--color-link-filled-pressed);
+}
