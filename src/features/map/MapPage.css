@@ -3,6 +3,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  isolation: isolate;
+  z-index: 0;
 }
 .mp-map {
   position: absolute;
